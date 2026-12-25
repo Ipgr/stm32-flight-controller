@@ -28,12 +28,12 @@ A 4 layer flight controller Im designing in kicad to learn engineering
 
 2–4S LiPo -> 5 V buck (TPS54302) -> 3.3 V LDO (AP2112K)
 
-Decision  ||   Reason
-------------------------
-R2 = 100 kOm, R3 = 13.3 kOm || because its closer to perfect 5.0V in the datasheet.
-15 µH inductor || 0.59 A ripple, 3.3 A peak at 16.8 V in, 3 A load
-EN pin floating || rated for 7 V max , below battery voltage
-47kOm / 10 kOm divider || scales 16.8V down to 2.95 V for the ADC
+| Decision | Reason |
+| --- | --- |
+|R2 = 100 kΩ, R3 = 13.3 kΩ | because its closer to perfect 5.0V in the datasheet.|
+|15 µH inductor | 0.59 A ripple, 3.3 A peak at 16.8 V in, 3 A load|
+|EN pin floating | rated for 7 V max , below battery voltage|
+|47kΩ / 10 kΩ divider | scales 16.8V down to 2.95 V for the ADC|
 
 **Known limitation:** the SMBJ18A clamps at about 29 V, close to
 the buck's 30 V absolute maximum
