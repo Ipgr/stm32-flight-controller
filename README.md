@@ -22,7 +22,7 @@ A 4 layer flight controller Im designing in kicad to learn engineering
 
 **Status:** power schematic complete ERC clean. MCU sheet in progress.
 
-![Power schematic](fc-v0/fc-v0-Power.svg)
+![Power schematic](fc-v0/fc-v0-Power.png)
 
 ## Power design
 
