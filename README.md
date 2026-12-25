@@ -18,8 +18,6 @@ out a PCB, and testing the real board.
 
 `IMU`, memory and I/O parts are not selected yet.
 
-A 4 layer flight controller Im designing in kicad to learn engineering
-
 **Status:** power schematic complete ERC clean. MCU sheet in progress.
 
 ![Power schematic](fc-v0/fc-v0-Power.png)
@@ -30,13 +28,13 @@ A 4 layer flight controller Im designing in kicad to learn engineering
 
 | Decision | Reason |
 | --- | --- |
-|R2 = 100 kΩ, R3 = 13.3 kΩ | because its closer to perfect 5.0V in the datasheet.|
+| R2 = 100 kΩ, R3 = 13.3 kΩ |TI's datasheet values for a 5 V output (5.08 V calculated)|
 |15 µH inductor | 0.59 A ripple, 3.3 A peak at 16.8 V in, 3 A load|
-|EN pin floating | rated for 7 V max , below battery voltage|
+| EN pin left floating | EN is rated for 7 V max, below battery voltage |
 |47kΩ / 10 kΩ divider | scales 16.8V down to 2.95 V for the ADC|
 
 **Known limitation:** the SMBJ18A clamps at about 29 V, close to
-the buck's 30 V absolute maximum
+the buck's 30 V absolute maximum.
 
 ## Mistakes I caught in review
 
