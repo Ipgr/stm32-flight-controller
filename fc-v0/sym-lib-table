@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "ICM-42688-P") (type "KiCad") (uri "${KIPRJMOD}/libs/ICM-42688-P.kicad_sym") (options "") (descr ""))
+)
