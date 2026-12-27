@@ -1,53 +1,77 @@
 # fc-v0: STM32F405 Flight Controller
 
-## About the project
+A flight controller reads a drone's motion sensors and adjusts its
+motors to keep it stable. I am designing one in KiCad to learn the
+full hardware cycle, from reading datasheets to testing a real board.
 
-A flight controller is the board that reads a drone's sensors and
-drives its motors. I'm designing my own to learn the whole hardware
-cycle: choosing parts from datasheets, drawing schematics, laying
-out a PCB, and testing the real board.
+**Status:** core power, MCU and IMU circuits are drawn and have
+footprints (some still provisional). I/O and memory come next.
+The board has not been built or tested yet.
 
-**Planned architecture:**
+## Architecture
 
-- **MCU:** STM32F405RGT6
-- **Power:** 2–4S LiPo input, 5 V and 3.3 V rails
-- **Sensors:** IMU (gyroscope and accelerometer)
-- **Storage:** onboard memory for flight logs
-- **I/O:** motor outputs, UART, USB-C, SWD for programming
-- **PCB:** 4 layers, SMD assembly at JLCPCB
+| Block | Choice |
+| --- | --- |
+| MCU | STM32F405RGT6 |
+| IMU | ICM-42688-P, connected over SPI |
+| Power | 2–4S LiPo to 5 V and 3.3 V |
+| Planned I/O | motor outputs, UART, USB-C |
+| Planned storage | flight log memory |
+| PCB | 4 layers, SMD assembly at JLCPCB |
 
-`IMU`, memory and I/O parts are not selected yet.
-
-**Status:** power schematic complete ERC clean. MCU sheet in progress.
+## Power
 
 ![Power schematic](fc-v0/fc-v0-Power.png)
 
-## Power design
+A TPS54302 buck converter produces 5 V, and an AP2112K LDO derives
+3.3 V from it.
 
-2–4S LiPo -> 5 V buck (TPS54302) -> 3.3 V LDO (AP2112K)
-
-| Decision | Reason |
+| Decision | Reasoning |
 | --- | --- |
-| R2 = 100 kΩ, R3 = 13.3 kΩ |TI's datasheet values for a 5 V output (5.08 V calculated)|
-|15 µH inductor | 0.59 A ripple, 3.3 A peak at 16.8 V in, 3 A load|
-| EN pin left floating | EN is rated for 7 V max, below battery voltage |
-|47kΩ / 10 kΩ divider | scales 16.8V down to 2.95 V for the ADC|
+| Feedback: 100 kΩ / 13.3 kΩ | 5.08 V output (calculated) |
+| 15 µH inductor | 0.59 A ripple and 3.3 A peak at 16.8 V input and 3 A load |
+| EN left floating | Its 7 V rating is below battery voltage |
+| Battery sense: 47 kΩ / 10 kΩ | 16.8 V becomes 2.95 V at the ADC |
 
-**Known limitation:** the SMBJ18A clamps at about 29 V, close to
-the buck's 30 V absolute maximum.
+## Microcontroller
 
-## Mistakes I caught in review
+![MCU schematic](fc-v0/fc-v0-MCU.png)
 
-- An input capacitor was shorted by a wire across its terminals.
-- EN was pulled up to the battery, above its 7 V rating.
-- My first voltage divider shorted the battery to ground.
+- 100 nF at each VDD and VBAT pin, plus 4.7 µF bulk capacitance.
+- VDDA is filtered by a ferrite bead with 1 µF and 100 nF.
+- 2.2 µF on each VCAP pin for the internal regulator.
+- 8 MHz crystal with 15 pF load capacitors (to be checked against
+  the selected part).
+- SWD header for programming, and a BOOT button for USB DFU once
+  USB-C is added.
 
+## IMU
 
+![IMU schematic](fc-v0/fc-v0-IMU.png)
 
+The sensor uses SPI1 with a data-ready interrupt. VDD has 100 nF and
+2.2 µF, VDDIO has 10 nF. Pin 9 is routed to the MCU so that frame
+sync or an external clock can be tried later.
+
+## Known limitations
+
+- The SMBJ18A clamps at about 29 V, close to the buck converter's
+  30 V absolute maximum.
+- There is no low-battery cutoff, since EN is left floating.
+
+## Errors found during design review
+
+- A capacitor shorted by a wire, and another placed in series with VIN.
+- The TVS diode installed backwards.
+- EN pulled up to the battery, above its rating.
+- A voltage divider that shorted the battery to ground.
+- VCAP capacitors ten times too large, and a 4.7 nF capacitor where
+  4.7 µF was needed.
 
 ## Roadmap
 
-- [x] Power schematic and footprints
-- [ ] MCU, IMU, memory and I/O schematics
+- [x] Power schematic
+- [x] MCU core and IMU schematics
+- [ ] I/O and memory schematics
 - [ ] 4-layer layout and DRC
 - [ ] Assembly, bring-up and measurements
