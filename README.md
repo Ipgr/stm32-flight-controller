@@ -4,19 +4,19 @@ A flight controller reads a drone's motion sensors and adjusts its
 motors to keep it stable. I am designing one in KiCad to learn the
 full hardware cycle, from reading datasheets to testing a real board.
 
-**Status:** core power, MCU and IMU circuits are drawn and have
-footprints (some still provisional). I/O and memory come next.
-The board has not been built or tested yet.
+**Status:** power, MCU, IMU and memory schematics are drawn. I/O
+comes next. Some footprints are missing or provisional. The board
+has not been built or tested yet.
 
 ## Architecture
 
 | Block | Choice |
 | --- | --- |
 | MCU | STM32F405RGT6 |
-| IMU | ICM-42688-P, connected over SPI |
+| IMU | ICM-42688-P on SPI1 |
+| Flight log memory | W25Q128JVS on SPI2 |
 | Power | 2–4S LiPo to 5 V and 3.3 V |
 | Planned I/O | motor outputs, UART, USB-C |
-| Planned storage | flight log memory |
 | PCB | 4 layers, SMD assembly at JLCPCB |
 
 ## Power
@@ -53,6 +53,16 @@ The sensor uses SPI1 with a data-ready interrupt. VDD has 100 nF and
 2.2 µF, VDDIO has 10 nF. Pin 9 is routed to the MCU so that frame
 sync or an external clock can be tried later.
 
+## Memory
+
+![Memory schematic](fc-v0/fc-v0-MEM.png)
+
+- 128 Mbit (16 MB) SPI NOR flash for flight logs, with 100 nF
+  decoupling.
+- A separate SPI2 bus, so logging does not compete with the IMU.
+- A 10 kΩ pull-up keeps CS inactive while the MCU is in reset.
+- WP and HOLD are tied to 3.3 V, as quad mode is not used.
+
 ## Known limitations
 
 - The SMBJ18A clamps at about 29 V, close to the buck converter's
@@ -67,11 +77,12 @@ sync or an external clock can be tried later.
 - A voltage divider that shorted the battery to ground.
 - VCAP capacitors ten times too large, and a 4.7 nF capacitor where
   4.7 µF was needed.
+- A CS pull-up resistor placed in series with the signal.
 
 ## Roadmap
 
 - [x] Power schematic
-- [x] MCU core and IMU schematics
-- [ ] I/O and memory schematics
+- [x] MCU, IMU and memory schematics
+- [ ] I/O schematic
 - [ ] 4-layer layout and DRC
 - [ ] Assembly, bring-up and measurements
