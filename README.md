@@ -55,7 +55,7 @@ sync or an external clock can be tried later.
 
 ## Memory
 
-![Memory schematic](fc-v0/fc-v0-MEM.png)
+![Memory schematic](fc-v0/fc-v0-MEM1.png)
 
 - 128 Mbit (16 MB) SPI NOR flash for flight logs, with 100 nF
   decoupling.
