@@ -1332,7 +1332,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF'"
+		(property "Value" "100nF"
 			(at 147.32 67.31 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1342,7 +1342,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 151.13 71.4248 0)
 			(hide yes)
 			(show_name no)
@@ -1503,7 +1503,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 109.728 59.69 90)
 			(hide yes)
 			(show_name no)
